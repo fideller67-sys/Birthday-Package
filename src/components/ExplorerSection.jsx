@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import FloatingCard from './FloatingCard';
 
 const ExplorerSection = ({ innerRef }) => {
@@ -11,7 +11,7 @@ const ExplorerSection = ({ innerRef }) => {
           setIsVisible(true);
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.3 }
     );
 
     if (innerRef.current) observer.observe(innerRef.current);
@@ -24,11 +24,6 @@ const ExplorerSection = ({ innerRef }) => {
       className="section-container"
       style={{
         backgroundColor: '#050b14',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        position: 'relative',
-        overflow: 'hidden'
       }}
     >
       {/* Background 3D Typography */}
@@ -38,7 +33,7 @@ const ExplorerSection = ({ innerRef }) => {
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          fontSize: '25vw',
+          fontSize: 'clamp(15vw, 25vw, 30vw)',
           color: 'rgba(255,255,255,0.02)',
           fontWeight: 900,
           whiteSpace: 'nowrap',
@@ -64,7 +59,10 @@ const ExplorerSection = ({ innerRef }) => {
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: '2rem',
+          gap: 'clamp(1rem, 3vw, 2rem)',
+          width: '100%',
+          maxWidth: '600px',
+          padding: '0 1rem',
           transform: isVisible ? 'translateY(0)' : 'translateY(100px)',
           opacity: isVisible ? 1 : 0,
           transition: 'all 1.5s cubic-bezier(0.2, 0.8, 0.2, 1)',
@@ -72,13 +70,14 @@ const ExplorerSection = ({ innerRef }) => {
       >
         <div
           style={{
-            width: 'min(100%, 300px)',
-            height: 'clamp(300px, 50vh, 400px)',
+            width: 'min(80vw, 300px)',
+            height: 'clamp(250px, 45vh, 400px)',
             borderRadius: '20px',
             overflow: 'hidden',
             boxShadow: '0 30px 60px rgba(0,0,0,0.6), 0 0 40px var(--color-accent-glow)',
             animation: 'float 5s ease-in-out infinite',
             border: '1px solid rgba(255,255,255,0.1)',
+            flexShrink: 0,
           }}
         >
           <img
@@ -88,11 +87,13 @@ const ExplorerSection = ({ innerRef }) => {
           />
         </div>
 
-        <FloatingCard delay={1} className="explorer-card" style={{ maxWidth: '500px', textAlign: 'center' }}>
-          <h2 style={{ fontSize: '2rem', marginBottom: '1rem', color: 'var(--color-accent)' }}>Happy Birthday Neche!</h2>
-          <p style={{ color: 'var(--color-text-secondary)', fontSize: '1.1rem', lineHeight: '1.6' }}>
-            Happy birthday 🎈🎉🎊 ml ,wishing you all the best,I pray that the lord enlarges your coast and I pray that this new age of yours brings you joy ,laughter and opportunities                              Though we haven’t known ourselves for a long time,but the little time I have spent with you ,i have seen that you are an amazing person and I hope your day will be as amazing as you are ,I love you more than words can explain,my confidant and one whom I can count on though you can be annoying sometimes .I Cherish all the moments we have spent together and can’t wait to make many more memories with you ,Enjoy your day to the fullest ml,and once again happy birthday ,wishing you the happiest of birthdays I LOVE YOU !!🥰 ❤️                 Love,                                    Maram 💜💜
-          </p>
+        <FloatingCard delay={1} className="explorer-card">
+          <div style={{ textAlign: 'center', padding: 'clamp(0.5rem, 2vw, 1rem)' }}>
+            <h2 style={{ fontSize: 'clamp(1.4rem, 4vw, 2rem)', marginBottom: '1rem', color: 'var(--color-accent)' }}>Happy Birthday Neche!</h2>
+            <p style={{ color: 'var(--color-text-secondary)', fontSize: 'clamp(0.85rem, 2.5vw, 1.1rem)', lineHeight: '1.6' }}>
+              Happy birthday 🎈🎉🎊 ml ,wishing you all the best,I pray that the lord enlarges your coast and I pray that this new age of yours brings you joy ,laughter and opportunities                              Though we haven't known ourselves for a long time,but the little time I have spent with you ,i have seen that you are an amazing person and I hope your day will be as amazing as you are ,I love you more than words can explain,my confidant and one whom I can count on though you can be annoying sometimes .I Cherish all the moments we have spent together and can't wait to make many more memories with you ,Enjoy your day to the fullest ml,and once again happy birthday ,wishing you the happiest of birthdays I LOVE YOU !!🥰 ❤️                 Love,                                    Maram 💜💜
+            </p>
+          </div>
         </FloatingCard>
       </div>
     </section>

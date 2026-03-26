@@ -44,15 +44,10 @@ const CelebrationSection = () => {
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '2rem',
-        position: 'relative'
       }}
     >
       <div style={{ width: '100%', maxWidth: '900px', zIndex: 10, position: 'relative' }}>
-        <h2 style={{ fontSize: '3rem', textAlign: 'center', marginBottom: '2rem', color: '#fff', textShadow: '0 5px 15px rgba(0,0,0,0.5)' }}>
+        <h2 style={{ fontSize: 'clamp(1.8rem, 5vw, 3rem)', textAlign: 'center', marginBottom: 'clamp(1rem, 3vw, 2rem)', color: '#fff', textShadow: '0 5px 15px rgba(0,0,0,0.5)' }}>
           Memories & Celebrations
         </h2>
 
@@ -60,7 +55,7 @@ const CelebrationSection = () => {
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             
             {/* Carousel Image Container */}
-            <div style={{ position: 'relative', width: '100%', height: 'clamp(300px, 50vh, 500px)', borderRadius: '24px 24px 0 0', overflow: 'hidden' }}>
+            <div style={{ position: 'relative', width: '100%', height: 'clamp(250px, 50vh, 500px)', borderRadius: '24px 24px 0 0', overflow: 'hidden' }}>
               {carouselData.map((item, index) => (
                 <div
                   key={index}
@@ -80,8 +75,6 @@ const CelebrationSection = () => {
                     alt={`Celebration ${index + 1}`} 
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
-                  
-                  {/* Subtle gradient overlay at bottom for text readability if we put text over image, but we'll put it below */}
                 </div>
               ))}
 
@@ -89,34 +82,38 @@ const CelebrationSection = () => {
               <button 
                 onClick={prevSlide}
                 style={{
-                  position: 'absolute', top: '50%', left: '20px', transform: 'translateY(-50%)',
-                  background: 'rgba(0,0,0,0.5)', border: 'none', borderRadius: '50%', width: '45px', height: '45px',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', cursor: 'pointer', zIndex: 10, backdropFilter: 'blur(5px)'
+                  position: 'absolute', top: '50%', left: '10px', transform: 'translateY(-50%)',
+                  background: 'rgba(0,0,0,0.5)', border: 'none', borderRadius: '50%',
+                  width: 'clamp(35px, 8vw, 45px)', height: 'clamp(35px, 8vw, 45px)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: '#fff', cursor: 'pointer', zIndex: 10, backdropFilter: 'blur(5px)'
                 }}
               >
-                <ChevronLeft size={24} />
+                <ChevronLeft size={20} />
               </button>
               
               <button 
                 onClick={nextSlide}
                 style={{
-                  position: 'absolute', top: '50%', right: '20px', transform: 'translateY(-50%)',
-                  background: 'rgba(0,0,0,0.5)', border: 'none', borderRadius: '50%', width: '45px', height: '45px',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', cursor: 'pointer', zIndex: 10, backdropFilter: 'blur(5px)'
+                  position: 'absolute', top: '50%', right: '10px', transform: 'translateY(-50%)',
+                  background: 'rgba(0,0,0,0.5)', border: 'none', borderRadius: '50%',
+                  width: 'clamp(35px, 8vw, 45px)', height: 'clamp(35px, 8vw, 45px)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: '#fff', cursor: 'pointer', zIndex: 10, backdropFilter: 'blur(5px)'
                 }}
               >
-                <ChevronRight size={24} />
+                <ChevronRight size={20} />
               </button>
             </div>
 
             {/* Carousel Text Area */}
-            <div style={{ padding: '2rem', textAlign: 'center', width: '100%', background: 'rgba(10, 17, 40, 0.8)' }}>
-              <p style={{ fontSize: '1.2rem', lineHeight: '1.6', color: 'var(--color-text-primary)' }}>
+            <div style={{ padding: 'clamp(1rem, 3vw, 2rem)', textAlign: 'center', width: '100%', background: 'rgba(10, 17, 40, 0.8)' }}>
+              <p style={{ fontSize: 'clamp(0.9rem, 2.5vw, 1.2rem)', lineHeight: '1.6', color: 'var(--color-text-primary)' }}>
                 {carouselData[currentIndex].text}
               </p>
               
               {/* Dots Indicators */}
-              <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '1.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '1rem' }}>
                 {carouselData.map((_, index) => (
                   <button
                     key={index}

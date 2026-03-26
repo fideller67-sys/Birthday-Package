@@ -1,5 +1,4 @@
 import React from 'react';
-import FloatingCard from './FloatingCard';
 import AnimatedButton from './AnimatedButton';
 import { ArrowDown } from 'lucide-react';
 
@@ -12,32 +11,24 @@ const HeroSection = ({ onScrollNext }) => {
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
       }}
     >
-      {/* Decorative floating elements */}
-      <div style={{ position: 'absolute', top: '20%', left: '10%', animation: 'drift 15s infinite' }}>
-        <FloatingCard delay={0}>
-          <div style={{ width: 80, height: 80, borderRadius: '50%', background: 'var(--color-accent-glow)' }} />
-        </FloatingCard>
-      </div>
-      
-      <div style={{ position: 'absolute', bottom: '25%', right: '15%', animation: 'drift 20s infinite reverse' }}>
-        <FloatingCard delay={2} reverse>
-          <div style={{ width: 120, height: 40, borderRadius: '20px', background: 'var(--color-glass-border)' }} />
-        </FloatingCard>
-      </div>
-
-      <div style={{ position: 'absolute', top: '15%', right: '25%', animation: 'drift 18s infinite' }}>
-        <FloatingCard delay={1}>
-          <div style={{ width: 60, height: 60, borderRadius: '15px', background: 'var(--color-glass-bg)', border: '1px solid var(--color-accent-glow)' }} />
-        </FloatingCard>
+      {/* Decorative floating elements — hidden on very small screens to avoid clutter */}
+      <div className="hero-decorations" style={{ display: 'contents' }}>
+        <div style={{ position: 'absolute', top: '20%', left: '10%', animation: 'drift 15s infinite', zIndex: 1 }}>
+          <div className="glass-panel" style={{ padding: '16px', animation: 'float 6s ease-in-out infinite' }}>
+            <div style={{ width: 'clamp(30px, 8vw, 80px)', height: 'clamp(30px, 8vw, 80px)', borderRadius: '50%', background: 'var(--color-accent-glow)' }} />
+          </div>
+        </div>
+        
+        <div style={{ position: 'absolute', bottom: '25%', right: '15%', animation: 'drift 20s infinite reverse', zIndex: 1 }}>
+          <div className="glass-panel" style={{ padding: '16px', animation: 'float-reverse 6s ease-in-out infinite', animationDelay: '2s' }}>
+            <div style={{ width: 'clamp(50px, 10vw, 120px)', height: 'clamp(20px, 4vw, 40px)', borderRadius: '20px', background: 'var(--color-glass-border)' }} />
+          </div>
+        </div>
       </div>
 
-      <div style={{ zIndex: 20, textAlign: 'center', maxWidth: '800px', padding: '0 2rem' }}>
+      <div style={{ zIndex: 20, textAlign: 'center', width: '100%', maxWidth: '800px', padding: '0 1rem' }}>
         <h1 
           style={{ 
             fontWeight: 800, 
@@ -45,28 +36,27 @@ const HeroSection = ({ onScrollNext }) => {
             background: 'linear-gradient(to right, #fff, var(--color-accent))',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
-            textShadow: '0 10px 30px rgba(0,0,0,0.5)',
             marginBottom: '1rem',
             animation: 'float 6s ease-in-out infinite',
             lineHeight: '1.2'
           }}
         >
-          <span style={{ display: 'block', whiteSpace: 'nowrap', fontSize: 'clamp(3rem, 7vw, 5rem)' }}>Happy Birthday</span>
-          <span style={{ display: 'block', whiteSpace: 'nowrap', fontSize: 'clamp(4.5rem, 11vw, 7rem)' }}>Neche</span>
+          <span style={{ display: 'block', whiteSpace: 'nowrap', fontSize: 'clamp(2rem, 7vw, 5rem)' }}>Happy Birthday</span>
+          <span style={{ display: 'block', whiteSpace: 'nowrap', fontSize: 'clamp(3rem, 11vw, 7rem)' }}>Neche</span>
         </h1>
         <p style={{ 
-          fontSize: '1.1rem', 
+          fontSize: 'clamp(0.85rem, 2.5vw, 1.1rem)', 
           fontWeight: 400, 
-          letterSpacing: '0.05em', 
+          letterSpacing: '0.03em', 
           lineHeight: '1.6',
           opacity: 0.9, 
-          marginBottom: '3rem',
+          marginBottom: '2rem',
           maxWidth: '700px',
           marginLeft: 'auto',
           marginRight: 'auto',
           background: 'var(--color-glass-bg)',
           backdropFilter: 'blur(10px)',
-          padding: '20px',
+          padding: 'clamp(12px, 3vw, 20px)',
           borderRadius: '15px',
           border: '1px solid var(--color-glass-border)'
         }}>
